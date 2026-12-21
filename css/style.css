@@ -141,22 +141,11 @@ section {
   max-width: var(--max-width);
   margin: 0 auto;
   padding: var(--space-xl) 1.5rem;
-  min-height: calc(100vh - 73px);
-  min-height: calc(100dvh - 73px);
+  min-height: min(calc(100vh - 73px), 680px);
+  min-height: min(calc(100dvh - 73px), 680px);
   display: flex;
   align-items: center;
   overflow: hidden;
-}
-
-.hero__horizon {
-  display: none;
-}
-
-.hero__horizon line {
-  stroke: url(#none);
-  stroke: var(--accent-sea);
-  stroke-width: 1;
-  opacity: 0.35;
 }
 
 .hero__content {
@@ -281,11 +270,12 @@ section {
 .project__link {
   font-size: 0.85rem;
   color: var(--accent-gold);
-  transition: color 0.2s ease;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
 }
 
 .project__link:hover {
-  font-weight: bold;
+  border-color: var(--accent-gold);
 }
 
 /* =========================================================
@@ -340,10 +330,12 @@ section {
 
 .contact__links {
   display: flex;
-  gap: 1.75rem;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
 }
 
 .contact__links a {
+  white-space: nowrap;
   font-size: 0.9rem;
   color: var(--accent-gold);
   border-bottom: 1px solid transparent;
